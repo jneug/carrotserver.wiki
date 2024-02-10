@@ -1,6 +1,6 @@
 In diesem Tutorial werden wir anhand eines einfachen Protokolls die Grundlagen von Erweiterungen für **CarrotServer** kennenlernen. Wir implementieren das textbasierte "Hello World Protokoll" (kurz `HEWO`), das nur einen Befehl kennt und wie folgt definiert ist:
 
-> Sobald sich ein Client am Server anmeldet sendet dieser zur Begrüßung den String "Hello World!" gefolgt vom Terminatorsymbol `<CRNL>`. Auf alle weiteren Sendungen des Clients, die mit `<CRNL>` abgeschlossen werden, antwortet der Server wieder mit "Hello World!". Sendet der Client den Befehel `QUIT<CRNL>` beendet der Server die Verbindung.
+> Sobald sich ein Client am Server anmeldet sendet dieser zur Begrüßung den String "Hello World!" gefolgt vom Terminatorsymbol `<CRNL>`. Auf alle weiteren Sendungen des Clients, die mit `<CRNL>` abgeschlossen werden, antwortet der Server wieder mit demselben String. Sendet der Client den Befehl `QUIT<CRNL>` beendet der Server die Verbindung.
 
 `QUIT`: Beendet die Verbindung serverseitig.
 
