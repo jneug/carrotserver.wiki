@@ -56,6 +56,7 @@ public class HEWOHandler extends StringProtocolHandler {
 
     @Override
     public void handleConnect() {
+        send("Hello World!");
     }
 
     @Override
@@ -63,7 +64,7 @@ public class HEWOHandler extends StringProtocolHandler {
         if( message.equalsIgnoreCase("QUIT") ) {
             close();
         } else {
-            send("Hello, World!");
+            send("Hello World!");
         }
     }
 
