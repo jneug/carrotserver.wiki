@@ -74,3 +74,7 @@ public class HEWOHandler extends StringProtocolHandler {
 
 }
 ```
+
+Wie man sieht, übernimmt `StringProtocolHandler` die wesentlichen Aufgaben zum Senden und Empfangen von Textzeilen, die in den drei Handler-Methoden nur noch interpretiert werden müssen. Das Senden einer Textzeile kann über die `send` Methoden vorgenommen werden. Der Terminator `<CRNL>` wird automatisch angehängt bzw. entfernt.
+
+In `handleMessage` wird eine empfangene Nachricht verarbeitet. `handleConnect` und `handleDisconnect` werden jeweils einmalig beim Aufbauen bzw. Schließen der Verbindung aufgerufen.
