@@ -291,7 +291,7 @@ public class SSPHandler extends CommandProtocolHandler {
 }
 ```
 
-Die Konfigruation des Protokolls sieht so aus:
+Die Konfiguration des Protokolls sieht so aus:
 ```ini
 [ssp]
 greeting=Welcome to Stone-Scissors-Paper on %{carrot.app.name} (v%{carrot.app.version})
