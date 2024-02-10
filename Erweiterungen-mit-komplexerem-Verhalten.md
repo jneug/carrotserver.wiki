@@ -26,7 +26,6 @@ public class ChatFactory extends GenericProtocolHandlerFactory {
     @Override
     public ProtocolHandler create( Socket clientSocket ) {
         ChatHandler client = new ChatHandler(clientSocket, config, chatroom);
-        chatroom.addClient(client);
         return client;
     }
 
