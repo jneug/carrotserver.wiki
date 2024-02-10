@@ -8,7 +8,7 @@ Eine Erweiterung ist eine Klasse, die zwei Bedingungen erfüllen muss:
 1. Implementieren des Interface `schule.ngb.net.carrot.protocol.ProtocolHandler`.
 2. Annotiert mit `schule.ngb.net.carrot.protocol.Protocol`.
 
-`ProtocolHandler` werden von einer Farbrikklasse pro Client-Verbindung erstellt. Sofern keine speziellen Aufgaben beim Initialisieren einer Handlers nötig sind, wird eine Standard-Fabrik verwendet. Diese benötigt einen Konstruktor, der ein `java.net.Socket` und ein `org.ini4j.Ini` Objekt erhält.
+`ProtocolHandler` werden von einer Farbrikklasse pro Client-Verbindung erstellt. [[Sofern keine speziellen Aufgaben beim Initialisieren einer Handlers nötig sind|Erweiterungen mit komplexerem Verhalten]], wird eine Standard-Fabrik verwendet. Diese benötigt einen Konstruktor, der ein `java.net.Socket` und ein `org.ini4j.Ini` Objekt erhält.
 
 Das Grundgerüst einer Erweiterungsklasse kann so aussehen:
 
@@ -78,3 +78,5 @@ public class HEWOHandler extends StringProtocolHandler {
 Wie man sieht, übernimmt `StringProtocolHandler` die wesentlichen Aufgaben zum Senden und Empfangen von Textzeilen, die in den drei Handler-Methoden nur noch interpretiert werden müssen. Das Senden einer Textzeile kann über die `send` Methoden vorgenommen werden. Der Terminator `<CRNL>` wird automatisch angehängt bzw. entfernt.
 
 In `handleMessage` wird eine empfangene Nachricht verarbeitet. `handleConnect` und `handleDisconnect` werden jeweils einmalig beim Aufbauen bzw. Schließen der Verbindung aufgerufen.
+
+Der `HEWOHandler` stellt schon eine vollständige, lauffähige Erweiterung da, die in **CarrotServer** geladen werden kann. Im [[nächsten Schritt|Erweiterungen konfigurieren]] werden wir das Protokoll mit zusätzlichen Einstellungen konfigurieren.
