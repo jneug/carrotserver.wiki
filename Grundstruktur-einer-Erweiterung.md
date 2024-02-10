@@ -8,6 +8,8 @@ Eine Erweiterung ist eine Klasse, die zwei Bedingungen erfüllen muss:
 1. Implementieren des Interface `schule.ngb.net.carrot.protocol.ProtocolHandler`.
 2. Annotiert mit `schule.ngb.net.carrot.protocol.Protocol`.
 
+`ProtocolHandler` werden von einer Farbrikklasse pro Client-Verbindung erstellt. Sofern keine speziellen Aufgaben beim Initialisieren einer Handlers nötig sind, wird eine Standard-Fabrik verwendet. Diese benötigt einen Konstruktor, der ein `java.net.Socket` und ein `org.ini4j.Ini` Objekt erhält.
+
 Das Grundgerüst einer Erweiterungsklasse kann so aussehen:
 
 ```java
@@ -16,6 +18,16 @@ import schule.ngb.net.carrot.protocol.Protocol;
 
 @Protocol
 public class HEWOProtocol implement ProtocolHandler {
+
+    private Socket clientSocket;
+
+    private Ini config;
+
+    public HEWOHandler( Socket clientSocket, Ini config ) {
+        this.clientSocket = clientSocket;
+        this.config = config;
+    }
+
     // Implementierung des ProtocolHandler Interface
 }
 ```
@@ -38,26 +50,26 @@ import java.net.Socket;
 @Protocol
 public class HEWOHandler extends StringProtocolHandler {
 
-	public HEWOHandler( Socket clientSocket, Ini config ) {
-		super(clientSocket, config);
-	}
+    public HEWOHandler( Socket clientSocket, Ini config ) {
+        super(clientSocket, config);
+    }
 
-	@Override
-	public void handleConnect() {
-	}
+    @Override
+    public void handleConnect() {
+    }
 
-	@Override
-	public void handleMessage( String message ) {
-		if( message.equalsIgnoreCase("QUIT") ) {
-			close();
-		} else {
-			send("Hello, World!");
-		}
-	}
+    @Override
+    public void handleMessage( String message ) {
+        if( message.equalsIgnoreCase("QUIT") ) {
+            close();
+        } else {
+            send("Hello, World!");
+        }
+    }
 
-	@Override
-	public void handleDisconnect() {
-	}
+    @Override
+    public void handleDisconnect() {
+    }
 
 }
 ```
